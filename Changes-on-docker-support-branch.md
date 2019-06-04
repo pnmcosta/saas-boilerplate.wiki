@@ -9,6 +9,8 @@
 - Not considered the lambda/function yet, but it's in the todo as ideally if not sending the emails it should at least fallback gracefully for tests.
 - I did not do extensive tests to the app yet, but I can assure you that at least passwordless login and google oauth are working as expected, but I didn't go as far as testing the rest of the app features.
 - `dotenv` has been implemented on the **app**'s server side, a isomorphic `consts` module has been added too.
+- `next` has been upgraded to `8.1.0` from `8.0.3` build experience is much smoother now.
+- Added `Debug the API` and `Debug the APP` vscode launch tasks for full debugging! :) Note that `Debug the APP` requires the API to already be running.
 
 ## New root package.json scripts
 
