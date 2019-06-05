@@ -8,8 +8,7 @@
 - Replaced `nodemon` with `ts-node-dev` seems to perform much better watching for changes, tested both on Ubuntu and Windows 10.
 - Not considered the lambda/function yet, but it's in the todo as ideally if not sending the emails it should at least fallback gracefully for tests.
 - I did not do extensive tests to the app yet, but I can assure you that at least passwordless login and google oauth are working as expected, but I didn't go as far as testing the rest of the app features.
-- `dotenv` has been implemented on the **app**'s server side, a isomorphic `consts` module has been added too.
-- `next` has been upgraded to `8.1.0` from `8.0.3` build experience is much smoother now, this new version requires `NODE_ENV` to be sent when building too.
+- `dotenv` has been implemented on the **app**'s server side,  `next` has been upgraded to `8.1.0` from `8.0.3` the build experience is much smoother now, and I also configured `next.config.js` so that it creates a webpack plugin to substitute `process.env` references with environment variables at compile time (with `dotenv` support too).
 - Added `Debug the API` and `Debug the APP` vscode launch tasks for full debugging! :) Note that `Debug the APP` requires the API to already be running.
 
 ## New root package.json scripts
@@ -24,7 +23,7 @@ And others detailed below.
 
 ## Spawn `saas` database
 
-If you're not DB ready when starting the boilerplate, you can now spawn a `mongo` docker container with `yarn start:db` on the root of the project that will configure a default database and users.
+If you're not DB ready when starting the boilerplate, you can now spawn a `mongo` docker container with `yarn stage:db` on the root of the project that will configure a default database and users.
 
 This requires that you have configured the root `.env` file  with the expected variables to launch a [mongo docker image](https://hub.docker.com/_/mongo/), and `mongo-express` variables too. My recommended dev settings are:
 
@@ -41,11 +40,11 @@ ME_CONFIG_MONGODB_ADMINUSERNAME=root
 ME_CONFIG_MONGODB_ADMINPASSWORD=supersecret
 ```
 
-**Please note** you have to configure the `.env` files because the compose file requires them to build properly, read more below, and that the `docker-compose.yml` configuration includes a volume for `saas-mongo` that persists data on your local path `/tmp/saas-db` across container restarts.
+**Please note** you have to configure the all the `.env` files because the compose file requires them to build/run properly, read more below, **and that** the `docker-compose.yml` configuration includes a volume for `saas-mongo` that persists data on your local path `/tmp/saas-db` across container restarts.
 
 ## Environment/Code Changes
 
-When developing you now don't need to send the env variables with the **app** script because it now also reads `.env` on the app's server-side with `dotenv`, just run `yarn dev` on the root of the project.
+When developing you now don't need to send the env variables with the **app** script because it now also reads `.env` on the app's server-side and uses next.js/webpack to substitute `process.env` in the browser, just run `yarn dev` on the root of the project.
 
 There are some changes but you can run with the original set of keys:
 
@@ -107,6 +106,7 @@ COOKIE_DOMAIN=localhost
 1. `URL_API` added but `DEVELOPMENT_URL_API` and `PRODUCTION_URL_API` can still be used.
 2. `URL_APP` added but `DEVELOPMENT_URL_APP` and `PRODUCTION_URL_APP` can still be used.
 3. All other not UPPERCASED keys are still supported.
+4. Added a `.env.blueprint` file to determine the variables that should be available on the next app.
 
 See [see **app**'s consts](https://github.com/pnmcosta/saas-boilerplate/blob/docker-support/app/lib/consts.ts)  changes here.
 
@@ -121,19 +121,41 @@ URL_APP=http://localhost:3000
 URL_API=http://localhost:8000
 ```
 
+### New example `app/.env.blueprint`:
+```
+# This file determines the process.env variables the
+# app requires the next.js compiler to replace the output.
+# Limit the use of process.env to the ./lib/consts module 
+# and do not set any values here as they will be ignored.
+
+STRIPEPUBLISHABLEKEY=
+BUCKET_FOR_POSTS=
+BUCKET_FOR_TEAM_AVATARS=
+LAMBDA_API_ENDPOINT=
+URL_APP=
+URL_API=
+GA_TRACKING_ID=
+DEVELOPMENT_URL_API=
+DEVELOPMENT_URL_APP=
+PRODUCTION_URL_API=
+PRODUCTION_URL_APP=
+PORT=
+PORT_API=
+API_PORT=
+StripePublishableKey=
+```
+
 **Please note**, the code changes handle both UPPERCASE and original, as well as defaults so it runs even if no env variables are sent at all.
 
 ## Testing/Staging with Docker
 
 Whenever you change dependencies, or refactor, you can now build isolated images with the current state of the project, or for example if you don't want to install all the dependencies on the host you can use this workflow to build the whole project.
 
-Run `yarn build` on the project root to build the images, and then `yarn start` to start the containers. The app will be available on http://app.saas.localhost:3000. 
+Run `yarn stage` on the project root to build the images, and then `yarn stage:start` to start the containers. The app will be available on http://app.saas.localhost:3000. 
 
-On another shell run `yarn stop` and `yarn clean` to stop all the container and clean them.
+On another shell run `yarn stage:stop` and `yarn stage:clean` to stop all the container and clean them.
 
-I recommend you don't purge the dangling images as they are the build stages, but if you do any depency changes to the projects run `yarn clean:dangling` before building/starting again to remove the dangling images and free some disk space.
-
-With the containers running you can also `sh` into them by running `yarn sh:api` or `yarn sh:app`.
+With the containers running you can also `sh` into them by running `yarn sh:api` or `yarn sh:app`, there are other scripts, please have a look at the new root [project.json](https://github.com/pnmcosta/saas-boilerplate/blob/docker-support/package.json).
 
 ## Production with Docker/Kubernetes
 
