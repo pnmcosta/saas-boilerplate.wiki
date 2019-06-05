@@ -4,11 +4,11 @@ It is my objective to extend the original boilerplate, not replace it or make a 
 
 ## Work in Progress
 
-* [Docker workflow support](https://github.com/pnmcosta/saas-boilerplate/wiki/Changes-on-docker-support-branch)
-* ISSUE: [Docker build Next.js app env variables](https://stackoverflow.com/questions/56459243/docker-compose-build-time-args-from-file)
+* [Dev/Test and Stage/Production with Docker](https://github.com/pnmcosta/saas-boilerplate/wiki/Changes-on-docker-support-branch) ([IMPORTANT](https://github.com/pnmcosta/saas-boilerplate/wiki/Changes-on-docker-support-branch#environmentcode-changes) | [Known Issues](https://github.com/pnmcosta/saas-boilerplate/wiki/Changes-on-docker-support-branch#known-issues))
+
 ## Planned
 
 * Azure OAuth integration
 * Azure Blob support (avatars)
 * Docker/Kubernetes deployment to AWS and/or Azure
-* 
+* Wider Test Coverage
