@@ -21,7 +21,7 @@ Run `yarn dev` to monitor dev changes to both projects.
 
 And others detailed below.
 
-## Stage a `saas` database for development
+## Stage database for development
 
 If you're not DB ready when starting the boilerplate, you can now spawn a `mongo` docker container with `yarn stage:db` on the root of the project that will configure a default database and users.
 
@@ -41,9 +41,9 @@ ME_CONFIG_MONGODB_SERVER=saas-mongo
 ME_CONFIG_MONGODB_ADMINUSERNAME=root
 ME_CONFIG_MONGODB_ADMINPASSWORD=supersecret
 ```
-Once it starts you need to have `MONGO_URL=mongodb://saas:secret@localhost:27017/saas` connection string on yout `api/.env` because the host is not on the spanned containers network but it exposes port `27017` to consume under localhost.
+Once it starts you need to have `MONGO_URL=mongodb://saas:secret@localhost:27017/saas` connection string on your `api/.env` because the container exposes port `27017` to consume under localhost instead of being on the same network.
 
-**Please note** the `docker-compose.yml` configuration includes a volume for `saas-mongo` that persists data on your local path `/tmp/saas-db` across container restarts and also force the MONGO_URL to use the service's `hostname` instead.
+**Please note** the `docker-compose.yml` configuration includes a volume for `saas-mongo` that persists data to your local path `/tmp/saas-db` across container restarts and also forces the `MONGO_URL` to use the service's `hostname` instead.
 
 ## Environment/Code Changes
 
