@@ -5,7 +5,7 @@ It is my objective to extend the original boilerplate, not replace it or make a 
 ## Work in Progress
 
 * [Docker workflow support](https://github.com/pnmcosta/saas-boilerplate/wiki/Changes-on-docker-support-branch)
-
+* ISSUE: [Docker build Next.js app env variables](https://stackoverflow.com/questions/56459243/docker-compose-build-time-args-from-file)
 ## Planned
 
 * Azure OAuth integration
