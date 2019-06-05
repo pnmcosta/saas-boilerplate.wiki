@@ -21,7 +21,7 @@ Run `yarn dev` to monitor dev changes to both projects.
 
 And others detailed below.
 
-## Spawn `saas` database
+## Stage a `saas` database for development
 
 If you're not DB ready when starting the boilerplate, you can now spawn a `mongo` docker container with `yarn stage:db` on the root of the project that will configure a default database and users.
 
