@@ -163,3 +163,7 @@ With the containers running you can also `sh` into them by running `yarn sh:api`
 ## Production with Docker/Kubernetes
 
 It's a TODO, I've included some scripts in each of the projects that allow you to build a optimized production image, but I wouldn't recommend using it for now.
+
+## Known Issues
+
+* [Docker build Next.js app env variables](https://stackoverflow.com/questions/56459243/docker-compose-build-time-args-from-file)
