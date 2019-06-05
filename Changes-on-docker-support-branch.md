@@ -25,9 +25,9 @@ And others detailed below.
 
 If you're not DB ready when starting the boilerplate, you can now spawn a `mongo` docker container with `yarn stage:db` on the root of the project that will configure a default database and users.
 
-This requires you have to configure the **api** and **app** `.env` files because the docker-compose requires them to run properly.
+This requires you have to configure the **api** and **app** `.env` files because the docker-compose requires them to run properly. 
 
-The [compose file](https://github.com/pnmcosta/saas-boilerplate/blob/docker-support/docker-compose.yml#L57) is configure to stage the db with default values, but you can override them with a root `.env` file containing the expected variables to launch a [mongo docker image](https://hub.docker.com/_/mongo/), and `mongo-express`. My recommended stage settings are:
+The [compose file](https://github.com/pnmcosta/saas-boilerplate/blob/docker-support/docker-compose.yml#L57) is configured to stage the db with default values, but you can override them with a root `.env` file containing the expected variables to launch a [mongo docker image](https://hub.docker.com/_/mongo/), and `mongo-express`. My recommended stage settings are:
 
 ```
 MONGO_INITDB_ROOT_USERNAME=root
@@ -41,8 +41,9 @@ ME_CONFIG_MONGODB_SERVER=saas-mongo
 ME_CONFIG_MONGODB_ADMINUSERNAME=root
 ME_CONFIG_MONGODB_ADMINPASSWORD=supersecret
 ```
+Once it starts you need to have `MONGO_URL=mongodb://saas:secret@localhost:27017/saas` connection string on yout `api/.env` because the host is not on the spanned containers network but it exposes port `27017` to consume under localhost.
 
-**Please note** the `docker-compose.yml` configuration includes a volume for `saas-mongo` that persists data on your local path `/tmp/saas-db` across container restarts.
+**Please note** the `docker-compose.yml` configuration includes a volume for `saas-mongo` that persists data on your local path `/tmp/saas-db` across container restarts and also force the MONGO_URL to use the service's `hostname` instead.
 
 ## Environment/Code Changes
 
