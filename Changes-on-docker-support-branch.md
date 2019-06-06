@@ -25,9 +25,7 @@ And others detailed below.
 
 If you're not DB ready when starting the boilerplate, you can now spawn a `mongo` docker container with `yarn stage:db` on the root of the project that will configure a default database and users.
 
-This requires you have to configure the **api** and **app** `.env` files because the docker-compose requires them to run properly. 
-
-The [compose file](https://github.com/pnmcosta/saas-boilerplate/blob/docker-support/docker-compose.yml#L57) is configured to stage the db with default values, but you can override them with a root `.env` file containing the expected variables to launch a [mongo docker image](https://hub.docker.com/_/mongo/), and `mongo-express`. My recommended stage settings are:
+The [compose file](https://github.com/pnmcosta/saas-boilerplate/blob/docker-support/docker-compose.yml#L57) is configured to stage the db with default values, but you can override them with a new root `.env` file (more details below) containing the expected variables to launch a [mongo docker image](https://hub.docker.com/_/mongo/), and `mongo-express`. My recommended stage settings are:
 
 ```
 MONGO_INITDB_ROOT_USERNAME=root
@@ -41,9 +39,10 @@ ME_CONFIG_MONGODB_SERVER=saas-mongo
 ME_CONFIG_MONGODB_ADMINUSERNAME=root
 ME_CONFIG_MONGODB_ADMINPASSWORD=supersecret
 ```
+
 Once it starts you need to have `MONGO_URL=mongodb://saas:secret@localhost:27017/saas` connection string on your `api/.env` because the container exposes port `27017` to consume under localhost instead of being on the same network.
 
-**Please note** the `docker-compose.yml` configuration includes a volume for `saas-mongo` that persists data to your local path `/tmp/saas-db` across container restarts and also forces the `MONGO_URL` to use the service's `hostname` instead.
+**Please note** the `docker-compose.yml` configuration includes a volume for `saas-mongo` that persists data to your local path `/tmp/saas-db` across container restarts.
 
 ## Environment/Code Changes
 
@@ -150,11 +149,67 @@ StripePublishableKey=
 
 **Please note**, the code changes handle both UPPERCASE and original, as well as defaults so it runs even if no env variables are sent at all.
 
+### New root `.env` file
+This file is optional and only if you would like to use docker-compose.
+
+```
+# compose
+COMPOSE_TAG_NAME=stage
+
+# common to api and app (build and run)
+LOG_LEVEL=notice
+NODE_ENV=development
+URL_APP=http://app.saas.localhost:3000
+URL_API=http://api.saas.localhost:8000
+API_PORT=8000
+APP_PORT=3000
+
+# api (run)
+MONGO_URL=mongodb://saas:secret@saas-mongo:27017/saas
+SESSION_NAME=saas.localhost.sid
+SESSION_SECRET=3NvS3Cr3t!
+COOKIE_DOMAIN=.saas.localhost
+GOOGLE_CLIENTID=
+GOOGLE_CLIENTSECRET=
+AMAZON_ACCESSKEYID=
+AMAZON_SECRETACCESSKEY=
+EMAIL_SUPPORT_FROM_ADDRESS=
+MAILCHIMP_API_KEY=
+MAILCHIMP_REGION=
+MAILCHIMP_SAAS_ALL_LIST_ID=
+STRIPE_TEST_SECRETKEY=
+STRIPE_LIVE_SECRETKEY=
+STRIPE_TEST_PUBLISHABLEKEY=
+STRIPE_LIVE_PUBLISHABLEKEY=
+STRIPE_TEST_PLANID=
+STRIPE_LIVE_PLANID=
+STRIPE_LIVE_ENDPOINTSECRET=
+
+# app (build and run)
+STRIPEPUBLISHABLEKEY=
+BUCKET_FOR_POSTS=
+BUCKET_FOR_TEAM_AVATARS=
+LAMBDA_API_ENDPOINT=
+GA_TRACKING_ID=
+
+# mongo config
+MONGO_INITDB_ROOT_USERNAME=root
+MONGO_INITDB_ROOT_PASSWORD=supersecret
+MONGO_INITDB_DATABASE=saas
+MONGO_NON_ROOT_USERNAME=saas
+MONGO_NON_ROOT_PASSWORD=secret
+
+# mongo-express config
+ME_CONFIG_MONGODB_SERVER=saas-mongo
+ME_CONFIG_MONGODB_ADMINUSERNAME=root
+ME_CONFIG_MONGODB_ADMINPASSWORD=supersecret
+```
+
 ## Testing/Staging with Docker
 
 Whenever you change dependencies, or refactor, you can now build isolated images with the current state of the project, or for example if you don't want to install all the dependencies on the host you can use this workflow to build the whole project.
 
-Run `yarn stage` on the project root to build the images, and then `yarn stage:start` to start the containers. The app will be available on http://app.saas.localhost:3000. 
+Create the new root `.env` file (as shown above) and then run `yarn stage` on the project root to build the images, and then `yarn stage:start` to start the containers. The app will be available on http://app.saas.localhost:3000. 
 
 On another shell run `yarn stage:stop` and `yarn stage:clean` to stop all the container and clean them.
 
@@ -166,4 +221,4 @@ It's a TODO, I've included some scripts in each of the projects that allow you t
 
 ## Known Issues
 
-* [Docker build Next.js app env variables](https://stackoverflow.com/questions/56459243/docker-compose-build-time-args-from-file)
+* ~~[Docker build Next.js app env variables](https://stackoverflow.com/questions/56459243/docker-compose-build-time-args-from-file)~~ - **RESOLVED** see [answer](https://stackoverflow.com/a/56480324/271433).
