@@ -1,6 +1,6 @@
 # Overview _docker-support_ branch.
 
-- Requires Docker & Docker Compose (that you need to install separetly on Linux).
+- Requires Docker & Docker Compose (that you need to install separetly on Linux) but it's totally optional, you can still develop/deploy without it.
 - Includes a new root `package.json` with helper scripts, details below.
 - Uses `node:10-alpine` as base image for `api` and `app` containers.
 - Spawn `mongo` and `mongo-express` (optional).
