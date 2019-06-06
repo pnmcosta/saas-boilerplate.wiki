@@ -60,7 +60,7 @@ There are some changes but you can run with the original set of keys:
 
 See [**api**'s consts](https://github.com/pnmcosta/saas-boilerplate/blob/docker-support/api/server/consts.ts) changes here.
 
-### New example `api/.env`:
+### Example `api/.env`:
 ```
 # Used in api/server/app.ts
 MONGO_URL=mongodb://saas:secret@localhost:27017/saas
@@ -112,7 +112,7 @@ COOKIE_DOMAIN=localhost
 
 See [see **app**'s consts](https://github.com/pnmcosta/saas-boilerplate/blob/docker-support/app/lib/consts.ts)  changes here.
 
-### New example `app/.env`:
+### Example `app/.env`:
 ```
 GA_TRACKING_ID=UA-xxxxxxxxx-x
 STRIPEPUBLISHABLEKEY=pk_test_xxxxxxxxxxxxxxx
@@ -123,7 +123,7 @@ URL_APP=http://localhost:3000
 URL_API=http://localhost:8000
 ```
 
-### New example `app/.env.blueprint`:
+### Example `app/.env.blueprint`:
 ```
 # This file determines the process.env variables the
 # app requires the next.js compiler to replace the output.
@@ -149,8 +149,8 @@ StripePublishableKey=
 
 **Please note**, the code changes handle both UPPERCASE and original, as well as defaults so it runs even if no env variables are sent at all.
 
-### New root `.env` file
-This file is optional and only if you would like to use docker-compose.
+### Example new root `.env`
+This file is optional and only if you would like to use `docker-compose` to spawn staging and production images of the project.
 
 ```
 # compose
