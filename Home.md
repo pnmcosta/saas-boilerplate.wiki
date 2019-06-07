@@ -5,10 +5,9 @@ It is my objective to extend the original boilerplate, not replace it or make a 
 ## Work in Progress
 
 * [Dev/Test and Stage/Production with Docker](https://github.com/pnmcosta/saas-boilerplate/wiki/Changes-on-docker-support-branch) ([IMPORTANT](https://github.com/pnmcosta/saas-boilerplate/wiki/Changes-on-docker-support-branch#environmentcode-changes) | [Known Issues](https://github.com/pnmcosta/saas-boilerplate/wiki/Changes-on-docker-support-branch#known-issues))
+* Microsoft OAuth integration (`oauth-azure` branch)
 
 ## Planned
-
-* Azure OAuth integration
+* Wider Test Coverage
 * Azure Blob support (avatars)
 * Docker/Kubernetes deployment to AWS and/or Azure
-* Wider Test Coverage
